@@ -58,16 +58,13 @@ export const HeroSection: React.FC = () => {
             <ArrowDown className="w-4 h-4" />
           </Link>
 
-          <a
-            href="/assets/Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            download="Sai_Kumar_Thota_Resume.pdf"
+          <Link
+            href="/resume"
             className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-full border border-white/15 hover:border-white/40 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium transition-all duration-200 bg-zinc-900/40 hover:bg-zinc-900/80 flex items-center gap-2"
           >
             <FileText className="w-4 h-4" />
-            <span>Download Resume</span>
-          </a>
+            <span>Resume</span>
+          </Link>
 
           <a
             href="https://www.linkedin.com/in/sai-kumar-thota-101764252/"

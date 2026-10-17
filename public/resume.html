@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sai Kumar Thota — Resume</title>
+  <meta name="description" content="Sai Kumar Thota — Software Engineer Resume (1-Page A4)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+  <style>
+    :root {
+      --bg: #07080b;
+      --card-bg: #ffffff;
+      --ink-950: #020617;
+      --ink-900: #0f172a;
+      --ink-800: #1e293b;
+      --ink-700: #334155;
+      --ink-600: #475569;
+      --ink-500: #64748b;
+      --blue-accent: #1d4ed8;
+      --border-light: #e2e8f0;
+      --border-dark: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: #f4f4f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background: rgba(9, 10, 15, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: #18181b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #d4d4d8;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .btn-back:hover {
+      background: #27272a;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      outline: none;
+    }
+
+    .btn-copy {
+      background: #18181b;
+      color: #d4d4d8;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .btn-copy:hover {
+      background: #27272a;
+      color: #ffffff;
+    }
+
+    .btn-save-pdf {
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+    .btn-save-pdf:hover {
+      background: #1d4ed8;
+    }
+
+    /* Main Preview Container */
+    .preview-container {
+      flex: 1;
+      width: 100%;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    /* Fixed A4 dimensions for 100% 1-page A4 accuracy */
+    .resume-sheet {
+      width: 794px;
+      height: 1122px;
+      max-height: 1122px;
+      min-height: 1122px;
+      background: #ffffff !important;
+      color: var(--ink-900) !important;
+      padding: 24px 34px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Resume Content Styling */
+    .resume-header {
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 8px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .candidate-name {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--ink-950) !important;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+
+    .candidate-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue-accent) !important;
+      margin-top: 4px;
+    }
+
+    .status-badge {
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: var(--ink-800) !important;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--ink-700) !important;
+      font-weight: 500;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--ink-800) !important;
+      text-decoration: none;
+    }
+    .contact-item a {
+      color: var(--blue-accent) !important;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    .dot-sep {
+      color: var(--ink-500) !important;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ink-950) !important;
+      border-bottom: 2px solid var(--ink-950);
+      padding-bottom: 2px;
+      margin-bottom: 5px;
+      margin-top: 6px;
+    }
+
+    .summary-text {
+      font-size: 10.5px;
+      line-height: 1.48;
+      color: var(--ink-800) !important;
+      text-align: justify;
+    }
+
+    .skills-table {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 10.5px;
+      color: var(--ink-800) !important;
+      line-height: 1.35;
+    }
+
+    .skills-row {
+      display: flex;
+    }
+
+    .skills-label {
+      width: 145px;
+      font-weight: 800;
+      color: var(--ink-950) !important;
+      flex-shrink: 0;
+    }
+
+    .skills-val {
+      flex: 1;
+      color: var(--ink-800) !important;
+    }
+
+    .exp-item, .proj-item {
+      margin-bottom: 6px;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11.5px;
+    }
+
+    .item-role {
+      font-weight: 800;
+      color: var(--ink-950) !important;
+    }
+
+    .item-company {
+      font-weight: 700;
+      color: var(--blue-accent) !important;
+    }
+
+    .item-meta {
+      font-size: 10px;
+      color: var(--ink-600) !important;
+      font-weight: 600;
+    }
+
+    .bullets {
+      list-style-type: disc;
+      margin-left: 16px;
+      margin-top: 3px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 10px;
+      line-height: 1.42;
+      color: var(--ink-800) !important;
+    }
+
+    .bullets li strong {
+      color: var(--ink-950) !important;
+      font-weight: 700;
+    }
+
+    .proj-title {
+      font-weight: 800;
+      color: var(--ink-950) !important;
+    }
+
+    .proj-tech {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--ink-600) !important;
+      font-weight: 500;
+    }
+
+    .proj-link {
+      font-size: 9.5px;
+      color: var(--blue-accent) !important;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .proj-link:hover {
+      text-decoration: underline;
+    }
+
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 10.5px;
+    }
+
+    .edu-degree {
+      font-weight: 800;
+      color: var(--ink-950) !important;
+    }
+
+    .edu-sub {
+      font-size: 10px;
+      color: var(--ink-800) !important;
+      margin-top: 2px;
+    }
+
+    .honors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 14px;
+      font-size: 10px;
+      color: var(--ink-800) !important;
+      line-height: 1.35;
+    }
+
+    .honor-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    /* Exact 1-Page A4 Print Configuration */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0mm !important;
+      }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .top-bar {
+        display: none !important;
+      }
+      .preview-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+      }
+      .resume-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        max-height: 297mm !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+        padding: 7mm 11mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+        page-break-before: avoid !important;
+      }
+    }
+
+    /* Screen Responsiveness */
+    @media screen and (max-width: 820px) {
+      .resume-sheet {
+        transform-origin: top center;
+        zoom: 0.65;
+      }
+    }
+    @media screen and (max-width: 520px) {
+      .resume-sheet {
+        zoom: 0.44;
+      }
+      .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .top-bar-actions {
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Action Navigation Bar -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <a href="/" class="btn-back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>Back to Portfolio</span>
+      </a>
+    </div>
+
+    <div class="top-bar-actions">
+      <button class="btn-action btn-copy" onclick="copyPlainTextATS()" title="Copy plain-text format">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <span id="copy-btn-text">Copy Plain Text</span>
+      </button>
+
+      <!-- Direct 1-Click Save as PDF without dialogue box -->
+      <button class="btn-action btn-save-pdf" id="save-pdf-btn" onclick="triggerSavePDF()" title="Save as single-page A4 PDF">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <span id="save-btn-text">Save as PDF (A4)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Viewport -->
+  <main class="preview-container">
+    <!-- The A4 Sheet -->
+    <div class="resume-sheet" id="resume-sheet">
+      
+      <!-- Header -->
+      <div class="resume-header">
+        <div class="header-top">
+          <div>
+            <h1 class="candidate-name">Sai Kumar Thota</h1>
+            <p class="candidate-title">Software Engineer <span style="color:#64748b; font-weight:normal;">|</span> Full Stack &amp; Practical AI Systems</p>
+          </div>
+          <div class="status-badge">Available for SDE Roles</div>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-item">📍 Hyderabad, India</span>
+          <span class="dot-sep">•</span>
+          <span class="contact-item">📞 +91 90590 81173</span>
+          <span class="dot-sep">•</span>
+          <span class="contact-item">✉️ <a href="mailto:saikumarthota2004@gmail.com">saikumarthota2004@gmail.com</a></span>
+          <span class="dot-sep">•</span>
+          <span class="contact-item"><a href="https://linkedin.com/in/sai-kumar-thota-101764252" target="_blank">linkedin.com/in/sai-kumar-thota</a></span>
+          <span class="dot-sep">•</span>
+          <span class="contact-item"><a href="https://github.com/SAIKUMAR039" target="_blank">github.com/SAIKUMAR039</a></span>
+          <span class="dot-sep">•</span>
+          <span class="contact-item"><a href="https://saikumarthota.site" target="_blank">saikumarthota.site</a></span>
+        </div>
+      </div>
+
+      <!-- Professional Summary -->
+      <div>
+        <h2 class="section-title">Professional Summary</h2>
+        <p class="summary-text">
+          Software Engineer with proven experience designing and delivering full-stack web applications, asynchronous REST APIs, and applied AI systems. Proficient in <strong>Python, React.js, TypeScript, Node.js, FastAPI</strong>, and relational database modeling with PostgreSQL and SQL. Recognized as a <strong>National Finalist in Tata Technologies InnoVent 2026</strong>. Strong background in data structures, algorithms, debugging, and Agile development practices with a track record of building performant, production-ready features.
+        </p>
+      </div>
+
+      <!-- Technical Skills -->
+      <div>
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-table">
+          <div class="skills-row">
+            <span class="skills-label">Languages:</span>
+            <span class="skills-val">Python, TypeScript, JavaScript (ES6+), SQL, Java, HTML5, CSS3</span>
+          </div>
+          <div class="skills-row">
+            <span class="skills-label">Frontend:</span>
+            <span class="skills-val">React.js, Next.js, Tailwind CSS, Framer Motion, Redux / Context API, Responsive UI</span>
+          </div>
+          <div class="skills-row">
+            <span class="skills-label">Backend &amp; APIs:</span>
+            <span class="skills-val">FastAPI, Node.js, Express.js, RESTful APIs, Django, Microservices Architecture</span>
+          </div>
+          <div class="skills-row">
+            <span class="skills-label">Databases &amp; Cloud:</span>
+            <span class="skills-val">PostgreSQL, MySQL, Supabase, MongoDB, AWS (EC2, S3, VPC), Oracle Cloud (OCI)</span>
+          </div>
+          <div class="skills-row">
+            <span class="skills-label">Tools &amp; Engineering:</span>
+            <span class="skills-val">Git, GitHub, Docker basics, Linux, Postman, Agile/Scrum, OOP, System Debugging</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Work Experience -->
+      <div>
+        <h2 class="section-title">Work Experience</h2>
+        <div class="exp-item">
+          <div class="item-header">
+            <div>
+              <span class="item-role">Web Developer Intern</span>
+              <span style="color:#64748b; margin: 0 4px;">|</span>
+              <span class="item-company">VisionFame Pvt. Ltd.</span>
+            </div>
+            <div class="item-meta">Jan 2025 – Sep 2025 • Hyderabad, India</div>
+          </div>
+          <ul class="bullets">
+            <li>Engineered production-facing web applications and backend REST APIs using <strong>JavaScript, React.js, Node.js</strong>, and relational SQL databases.</li>
+            <li>Participated across the full SDLC lifecycle: requirements breakdown, schema design, API endpoint testing, debugging, and feature deployment.</li>
+            <li>Investigated and resolved application bottlenecks and UI latency issues, significantly enhancing system stability, responsiveness, and cross-browser reliability.</li>
+            <li>Collaborated closely with senior software engineers in an Agile sprint framework, participating in daily standups, code reviews, and structured bug tracking.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Featured Projects -->
+      <div>
+        <h2 class="section-title">Featured Software Engineering Projects</h2>
+        
+        <!-- Project 1 -->
+        <div class="proj-item">
+          <div class="item-header">
+            <div>
+              <span class="proj-title">AI Resume Screening System</span>
+              <span style="color:#64748b; margin: 0 4px;">|</span>
+              <span class="proj-tech">FastAPI, Python, spaCy, React.js, PostgreSQL</span>
+            </div>
+            <a href="https://ai-resume-screening-plum.vercel.app/" target="_blank" class="proj-link">Live App ↗</a>
+          </div>
+          <ul class="bullets">
+            <li>Architected an NLP-driven resume screening and ranking pipeline that extracts candidate competencies and computes weighted semantic relevance against job descriptions using spaCy.</li>
+            <li>Implemented high-throughput asynchronous FastAPI endpoints and structured PostgreSQL storage, reducing manual candidate review turnaround from hours to sub-seconds.</li>
+          </ul>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="proj-item">
+          <div class="item-header">
+            <div>
+              <span class="proj-title">WhatsApp Appointment Booking System</span>
+              <span style="color:#64748b; margin: 0 4px;">|</span>
+              <span class="proj-tech">Next.js, React.js, TypeScript, Tailwind CSS</span>
+            </div>
+            <a href="https://whats-app-appointment.vercel.app/" target="_blank" class="proj-link">Live App ↗</a>
+          </div>
+          <ul class="bullets">
+            <li>Developed a lightweight, mobile-responsive web scheduling interface with conflict-free slot detection logic and instant automated WhatsApp confirmation messaging payloads.</li>
+            <li>Eliminated third-party mobile app download requirements, reducing client scheduling friction and drop-off rates for small service businesses.</li>
+          </ul>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="proj-item">
+          <div class="item-header">
+            <div>
+              <span class="proj-title">Nerdy AI Studio</span>
+              <span style="color:#64748b; margin: 0 4px;">|</span>
+              <span class="proj-tech">React.js, TypeScript, Supabase, Gemini API, Stripe</span>
+            </div>
+            <a href="https://nerdyn.saikumarthota.live/" target="_blank" class="proj-link">Live App ↗</a>
+          </div>
+          <ul class="bullets">
+            <li>Built an interactive developer workbench offering prompt-tuned AI workflows for code explanation, syntax debugging, and automated technical documentation drafting.</li>
+            <li>Integrated Supabase authentication with Row-Level Security (RLS) policies, persistent session histories, and Stripe payment processing.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div>
+        <h2 class="section-title">Education</h2>
+        <div class="edu-row">
+          <div>
+            <div class="edu-degree">Bachelor of Technology (B.Tech) in Computer Science &amp; Engineering</div>
+            <div class="edu-sub">
+              <strong>SR University</strong> | CGPA: <strong>7.2 / 10</strong> | Relevant Coursework: Data Structures &amp; Algorithms, DBMS, Operating Systems, OOP
+            </div>
+          </div>
+          <div class="item-meta" style="text-align: right; white-space: nowrap;">
+            <div>2022 – 2026 (Graduation: June 2026)</div>
+            <div style="font-size: 9px; color: #64748b;">Telangana, India</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Honors & Certifications -->
+      <div>
+        <h2 class="section-title">Honors &amp; Verified Certifications</h2>
+        <div class="honors-grid">
+          <div class="honor-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top: 2px;"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+            <div><strong>National Finalist — Tata Technologies InnoVent (2026):</strong> Selected nationwide for engineering innovation and technical feasibility.</div>
+          </div>
+          <div class="honor-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top: 2px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <div><strong>AWS Academy Graduate — Cloud Architecting:</strong> Amazon Web Services certified curriculum in cloud architecture &amp; VPC design.</div>
+          </div>
+          <div class="honor-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top: 2px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <div><strong>Oracle Cloud Infrastructure (OCI) Administration:</strong> Certified in OCI compute, storage, networking, and cloud security.</div>
+          </div>
+          <div class="honor-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top: 2px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <div><strong>AWS Cloud Foundations &amp; ServiceNow Developer:</strong> Completed certified programs in cloud services and enterprise workflow automation.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    async function triggerSavePDF() {
+      const btnText = document.getElementById("save-btn-text");
+      const origText = btnText.textContent;
+      btnText.textContent = "Saving PDF...";
+
+      try {
+        const element = document.getElementById("resume-sheet");
+        const canvas = await html2canvas(element, {
+          scale: 2,
+          useCORS: true,
+          logging: false,
+          backgroundColor: "#ffffff",
+          windowWidth: 794
+        });
+        const imgData = canvas.toDataURL("image/jpeg", 0.98);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+          orientation: "portrait",
+          unit: "mm",
+          format: "a4",
+          compress: true
+        });
+        pdf.addImage(imgData, "JPEG", 0, 0, 210, 297, undefined, "FAST");
+        pdf.save("Sai_Kumar_Thota_Resume.pdf");
+      } catch (err) {
+        console.error("Direct save error:", err);
+      } finally {
+        btnText.textContent = origText;
+      }
+    }
+
+    function copyPlainTextATS() {
+      const text = `SAI KUMAR THOTA
+Software Engineer | Full Stack & Practical AI Systems
+Hyderabad, India | +91 90590 81173 | saikumarthota2004@gmail.com
+LinkedIn: linkedin.com/in/sai-kumar-thota | GitHub: github.com/SAIKUMAR039 | Portfolio: saikumarthota.site
+
+PROFESSIONAL SUMMARY
+Results-driven Software Engineer with hands-on production experience in developing full-stack web applications, asynchronous REST APIs, and applied AI systems. Proficient in Python, React.js, TypeScript, Node.js, and relational database architecture. Recognized as a National Finalist in Tata Technologies InnoVent 2026. Adept at agile collaboration, debugging, and building high-performance, scalable software.
+
+TECHNICAL SKILLS
+• Programming Languages: Python, TypeScript, JavaScript (ES6+), SQL, Java, HTML5, CSS3
+• Frontend Development: React.js, Next.js, Tailwind CSS, Framer Motion, Redux / Context API
+• Backend & APIs: FastAPI, Node.js, Express.js, RESTful APIs, Django, Microservices
+• Databases & Cloud: PostgreSQL, MySQL, Supabase, MongoDB, AWS (EC2, S3, VPC), Oracle Cloud (OCI)
+• Developer Tools & Practices: Git, GitHub, Docker basics, Linux, Postman, Agile/Scrum, OOP, System Debugging
+
+PROFESSIONAL EXPERIENCE
+Web Developer Intern | VisionFame Pvt. Ltd. | Hyderabad, India
+Jan 2025 – Sep 2025
+• Engineered full-stack web application features and asynchronous RESTful backend endpoints using JavaScript, React.js, Node.js, and relational SQL databases.
+• Participated in end-to-end SDLC across feature requirement analysis, system architecture, API testing, debugging, and production deployments.
+• Investigated critical application defects and resolved UI latency bottlenecks, improving platform responsiveness and cross-browser reliability.
+• Collaborated with senior engineers in an Agile sprint environment, conducting daily standups, code reviews, and structured bug resolution.
+
+FEATURED SOFTWARE ENGINEERING PROJECTS
+AI Resume Screening System | FastAPI, Python, spaCy, React.js, PostgreSQL
+• Architected an NLP-driven resume screening and ranking pipeline that extracts candidate competencies and computes weighted semantic relevance against job descriptions using spaCy.
+• Implemented high-throughput asynchronous FastAPI endpoints and structured PostgreSQL storage, reducing manual candidate review turnaround from hours to sub-seconds.
+
+WhatsApp Appointment Booking System | Next.js, React.js, TypeScript, Tailwind CSS
+• Developed a lightweight, mobile-responsive web scheduling interface with conflict-free slot detection logic and instant automated WhatsApp confirmation messaging payloads.
+• Eliminated third-party mobile app download requirements, reducing client scheduling friction and drop-off rates for small service businesses.
+
+Nerdy AI Studio | React.js, TypeScript, Supabase, Gemini API, Stripe
+• Built an interactive developer workbench offering prompt-tuned AI workflows for code explanation, syntax debugging, and automated technical documentation drafting.
+• Integrated Supabase authentication with Row-Level Security (RLS) policies, persistent session histories, and Stripe payment processing.
+
+EDUCATION
+SR University | Bachelor of Technology (B.Tech) in Computer Science & Engineering | 2022 – 2026 (Graduation: June 2026) | CGPA: 7.2 / 10
+
+HONORS & VERIFIED CERTIFICATIONS
+• Tata Technologies InnoVent 2026 — National Finalist
+• AWS Academy Graduate — Cloud Architecting (Amazon Web Services)
+• Oracle Cloud Infrastructure (OCI) Administration — Certified (Oracle)
+• AWS Cloud Foundations & ServiceNow Developer Virtual Internship
+`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copy-btn-text");
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy Plain Text"; }, 2500);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -26,6 +26,7 @@ export function Navbar(): React.ReactElement | null {
     { id: "innovent", label: "Honors" },
     { id: "contact", label: "Contact" },
     { id: "marketing", label: "Marketing", isRoute: true, href: "/marketing" },
+    { id: "resume", label: "Resume", isRoute: true, href: "/resume" },
   ];
 
   // Mobile items: exactly 4 items (Home/SAI, Work, Skills, Experience)
@@ -42,6 +43,8 @@ export function Navbar(): React.ReactElement | null {
     if (!isHome) {
       if (pathname === "/marketing") {
         setActiveSection("marketing");
+      } else if (pathname === "/resume") {
+        setActiveSection("resume");
       } else if (pathname?.startsWith("/projects")) {
         setActiveSection("work");
       } else {
