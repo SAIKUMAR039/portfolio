@@ -2,14 +2,15 @@ import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import {
   featuredProjects,
   getProjectBySlug,
 } from "@/lib/projects";
-import { ArrowLeft, ArrowUpRight, Github, ExternalLink, Layers, CheckCircle2, Code2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { ProjectVisual } from "@/components/project-visuals";
+import { ScrollProgressLine } from "@/components/motion/primitives";
 
 interface PageProps {
   params: {
@@ -36,7 +37,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
   const projectUrl = `${siteUrl}/projects/${project.slug}`;
 
   return {
-    title: `${project.name} | Sai Kumar Thota`,
+    title: project.name,
     description: project.description,
     alternates: {
       canonical: projectUrl,
@@ -49,7 +50,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
       type: "article",
       images: [
         {
-          url: project.image,
+          url: "/assets/developer-avatar.svg",
           alt: project.name,
         },
       ],
@@ -58,7 +59,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
       card: "summary_large_image",
       title: `${project.name} | Sai Kumar Thota`,
       description: project.description,
-      images: [project.image],
+      images: ["/assets/developer-avatar.svg"],
     },
   };
 }
@@ -72,6 +73,8 @@ export default function ProjectPage({ params }: PageProps) {
 
   const siteUrl = "https://saikumarthota.site";
   const projectUrl = `${siteUrl}/projects/${project.slug}`;
+  const projectIndex = featuredProjects.findIndex((p) => p.slug === project.slug);
+  const nextProject = featuredProjects[(projectIndex + 1) % featuredProjects.length];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -91,7 +94,8 @@ export default function ProjectPage({ params }: PageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-[#08080a] text-zinc-100 antialiased selection:bg-zinc-800 selection:text-white">
+    <main className="min-h-screen bg-[#060606] text-[#F4F4F2] antialiased selection:bg-[#F4F4F2] selection:text-[#060606]">
+      <ScrollProgressLine />
       <Navbar />
 
       <script
@@ -99,114 +103,111 @@ export default function ProjectPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <article className="pt-28 pb-32 px-6 lg:px-8 max-w-5xl mx-auto space-y-12">
-        {/* Navigation Breadcrumb */}
-        <div>
+      <article className="pt-12 sm:pt-16 pb-24 px-6 lg:px-10 max-w-6xl mx-auto space-y-14">
+        {/* Top Navigation Breadcrumb */}
+        <div className="flex items-center justify-between border-b border-white/[0.08] pb-5">
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-white transition-colors uppercase tracking-wider group"
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#8F8F8A] hover:text-[#F4F4F2] transition-colors group"
           >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
             <span>Back to Selected Work</span>
           </Link>
+          <span className="font-mono text-[11px] text-[#575753] tabular">
+            CASE {String(projectIndex + 1).padStart(2, "0")} / {project.year}
+          </span>
         </div>
 
         {/* Header Block */}
-        <header className="space-y-6 border-b border-white/[0.08] pb-10">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-3 py-1 rounded-full text-xs font-medium bg-zinc-800/80 border border-white/[0.08] text-zinc-300">
-              {project.year}
-            </span>
-            <span className="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-zinc-300">
-              Software Application
-            </span>
+        <header className="space-y-7">
+          <div className="space-y-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8F8F8A]">
+              Software Case Study
+            </p>
+            <h1 className="font-display text-4xl sm:text-6xl font-semibold text-[#F4F4F2] tracking-[-0.04em] leading-[0.98]">
+              {project.name}
+            </h1>
+            <p className="text-base sm:text-xl text-[#8F8F8A] leading-relaxed max-w-3xl">
+              {project.description}
+            </p>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-[1.08]">
-            {project.name}
-          </h1>
-
-          <p className="text-base sm:text-xl text-zinc-300 leading-relaxed max-w-3xl">
-            {project.description}
-          </p>
-
-          {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-3.5 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             {project.liveURL && (
               <a
                 href={project.liveURL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-3 bg-white hover:bg-zinc-200 text-black text-sm font-semibold rounded-full transition-all duration-200 flex items-center gap-2 shadow-sm"
+                className="px-6 py-3 bg-[#F4F4F2] hover:bg-white text-[#060606] font-mono text-xs uppercase tracking-[0.1em] font-semibold rounded-full transition-colors flex items-center gap-2"
               >
                 <span>Live Application</span>
-                <ExternalLink className="w-4 h-4" />
+                <ExternalLink className="w-3.5 h-3.5" />
               </a>
             )}
-
             {project.gitURL && (
               <a
                 href={project.gitURL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-3 rounded-full border border-white/15 hover:border-white/40 text-zinc-200 hover:text-white text-sm font-medium transition-all duration-200 bg-zinc-900/40 hover:bg-zinc-900/80 flex items-center gap-2"
+                className="px-6 py-3 rounded-full border border-white/[0.16] hover:border-white/45 text-[#F4F4F2] font-mono text-xs uppercase tracking-[0.1em] transition-colors flex items-center gap-2"
               >
-                <Github className="w-4 h-4" />
-                <span>GitHub Repository</span>
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub Repo</span>
               </a>
             )}
           </div>
         </header>
 
-        {/* Visual Plate */}
-        <div className="rounded-2xl border border-white/[0.08] overflow-hidden bg-zinc-950/60 shadow-2xl">
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-900/30">
-            <img
-              src={project.image}
-              alt={`${project.name} interface preview`}
-              className="w-full h-full object-cover object-top"
+        {/* Live Code-Rendered Showcase Visual (replaces static AI PNGs) */}
+        <div className="rounded-xl border border-white/[0.1] overflow-hidden bg-[#090909]">
+          <div className="aspect-[16/9] min-h-[260px] w-full">
+            <ProjectVisual
+              slug={project.slug}
+              title={project.name}
+              mode="showcase"
             />
           </div>
         </div>
 
-        {/* 2-Column Deep Dive */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Main Column: Problem, Solution, Features (7 Cols) */}
-          <div className="lg:col-span-7 space-y-10">
-            {/* Problem Statement */}
+        {/* 2-Column Technical Deep Dive */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-7 space-y-12">
             {project.problemStatement && (
-              <section className="space-y-3">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  The Problem
+              <section className="space-y-3 border-t border-white/[0.08] pt-6">
+                <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8F8F8A]">
+                  01 — The Problem
                 </h2>
-                <p className="text-base text-zinc-300 leading-relaxed">
+                <p className="text-base text-[#C7C7C2] leading-relaxed">
                   {project.problemStatement}
                 </p>
               </section>
             )}
 
-            {/* Solution */}
             {project.solution && (
-              <section className="space-y-3">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  Engineering Solution
+              <section className="space-y-3 border-t border-white/[0.08] pt-6">
+                <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8F8F8A]">
+                  02 — Engineering Solution
                 </h2>
-                <p className="text-base text-zinc-300 leading-relaxed">
+                <p className="text-base text-[#C7C7C2] leading-relaxed">
                   {project.solution}
                 </p>
               </section>
             )}
 
-            {/* Key Capabilities */}
             {project.features && project.features.length > 0 && (
-              <section className="space-y-4">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  Key Capabilities
+              <section className="space-y-4 border-t border-white/[0.08] pt-6">
+                <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8F8F8A]">
+                  03 — Key Capabilities
                 </h2>
                 <ul className="space-y-3">
                   {project.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm text-zinc-300 leading-relaxed">
-                      <CheckCircle2 className="w-4 h-4 text-zinc-400 flex-shrink-0 mt-0.5" />
+                    <li
+                      key={idx}
+                      className="flex items-start gap-3 text-sm sm:text-[15px] text-[#C7C7C2] leading-relaxed"
+                    >
+                      <span className="font-mono text-[10px] text-[#575753] mt-1 tabular">
+                        0{idx + 1}
+                      </span>
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -215,22 +216,23 @@ export default function ProjectPage({ params }: PageProps) {
             )}
           </div>
 
-          {/* Sidebar: Technical Architecture & Stack (5 Cols) */}
+          {/* Sidebar */}
           <div className="lg:col-span-5 space-y-6">
-            {/* Architecture Card */}
             {project.architecture && (
-              <div className="p-6 rounded-2xl border border-white/[0.08] bg-zinc-900/30 space-y-4">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  <Layers className="w-4 h-4 text-zinc-300" />
-                  <span>Technical Architecture</span>
-                </div>
-                <p className="text-xs text-zinc-300 leading-relaxed">
+              <div className="p-6 sm:p-7 rounded-xl border border-white/[0.09] bg-[#0B0B0B] space-y-4">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F4F4F2]">
+                  Technical Architecture
+                </h3>
+                <p className="text-xs sm:text-[13px] text-[#C7C7C2] leading-relaxed">
                   {project.architecture.overview}
                 </p>
-                <div className="space-y-2 pt-2 border-t border-white/[0.06]">
+                <div className="space-y-2.5 pt-3 border-t border-white/[0.07]">
                   {project.architecture.details.map((detail, idx) => (
-                    <div key={idx} className="text-xs text-zinc-400 flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-zinc-600 flex-shrink-0 mt-1.5" />
+                    <div
+                      key={idx}
+                      className="text-xs text-[#8F8F8A] flex items-start gap-2.5"
+                    >
+                      <span className="w-1 h-1 rounded-full bg-[#F4F4F2]/60 shrink-0 mt-1.5" />
                       <span>{detail}</span>
                     </div>
                   ))}
@@ -238,17 +240,15 @@ export default function ProjectPage({ params }: PageProps) {
               </div>
             )}
 
-            {/* Stack Tags */}
-            <div className="p-6 rounded-2xl border border-white/[0.08] bg-zinc-900/30 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                <Code2 className="w-4 h-4 text-zinc-300" />
-                <span>Technologies</span>
-              </div>
+            <div className="p-6 sm:p-7 rounded-xl border border-white/[0.09] bg-[#0B0B0B] space-y-4">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F4F4F2]">
+                Stack
+              </h3>
               <div className="flex flex-wrap gap-2">
                 {project.technologies.map((tech, idx) => (
                   <span
                     key={idx}
-                    className="px-2.5 py-1 rounded-full text-xs font-medium bg-zinc-800/80 text-zinc-300 border border-white/[0.06]"
+                    className="px-3 py-1 rounded-full font-mono text-[11px] border border-white/[0.1] text-[#C7C7C2]"
                   >
                     {tech}
                   </span>
@@ -256,49 +256,42 @@ export default function ProjectPage({ params }: PageProps) {
               </div>
             </div>
 
-            {/* Project Quick Facts */}
-            <div className="p-6 rounded-2xl border border-white/[0.08] bg-zinc-900/30 space-y-3 text-xs text-zinc-400">
-              <div className="flex items-center justify-between pb-2 border-b border-white/[0.04]">
-                <span>Developer</span>
-                <span className="text-white font-medium">Sai Kumar Thota</span>
+            <div className="p-6 sm:p-7 rounded-xl border border-white/[0.09] bg-[#0B0B0B] space-y-3 font-mono text-xs">
+              <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+                <span className="text-[#575753] uppercase tracking-[0.14em]">Author</span>
+                <span className="text-[#F4F4F2]">Sai Kumar Thota</span>
               </div>
-              <div className="flex items-center justify-between pb-2 border-b border-white/[0.04]">
-                <span>Role</span>
-                <span className="text-white font-medium">Full Stack &amp; Software Design</span>
+              <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+                <span className="text-[#575753] uppercase tracking-[0.14em]">Scope</span>
+                <span className="text-[#F4F4F2]">Full-Stack &amp; Design</span>
               </div>
               <div className="flex items-center justify-between">
-                <span>Release Year</span>
-                <span className="text-white font-medium">{project.year}</span>
+                <span className="text-[#575753] uppercase tracking-[0.14em]">Year</span>
+                <span className="text-[#F4F4F2] tabular">{project.year}</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom CTA Card */}
-        <div className="pt-10 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="space-y-1">
-            <h3 className="text-lg font-bold text-white tracking-tight">
-              Looking for someone to build something similar?
-            </h3>
-            <p className="text-sm text-zinc-400">
-              I am open to software engineering opportunities and projects.
-            </p>
+        {/* Next Project Transition Strip */}
+        <Link
+          href={`/projects/${nextProject.slug}`}
+          className="group block border-t border-b border-white/[0.1] py-10 hover:bg-white/[0.02] transition-colors px-2 -mx-2"
+        >
+          <div className="flex items-center justify-between gap-6">
+            <div className="space-y-2">
+              <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#575753]">
+                Next Case Study
+              </span>
+              <h3 className="font-display text-2xl sm:text-4xl font-semibold text-[#F4F4F2] tracking-[-0.03em] group-hover:translate-x-2 transition-transform duration-300">
+                {nextProject.name}
+              </h3>
+            </div>
+            <div className="w-12 h-12 rounded-full border border-white/[0.16] group-hover:bg-[#F4F4F2] group-hover:text-[#060606] flex items-center justify-center transition-all duration-300 shrink-0">
+              <ArrowUpRight className="w-5 h-5" />
+            </div>
           </div>
-          <div className="flex items-center gap-3">
-            <Link
-              href="/#contact"
-              className="px-5 py-2.5 rounded-full bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition-colors"
-            >
-              Get in touch
-            </Link>
-            <Link
-              href="/#projects"
-              className="px-5 py-2.5 rounded-full border border-white/15 text-zinc-300 hover:text-white text-xs font-medium transition-colors"
-            >
-              All projects
-            </Link>
-          </div>
-        </div>
+        </Link>
       </article>
 
       <Footer />

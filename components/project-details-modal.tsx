@@ -4,6 +4,7 @@ import React from "react";
 import { X, Github, ExternalLink, Calendar, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Project } from "@/types/project";
+import { ProjectVisual } from "@/components/project-visuals";
 
 interface ProjectDetailsModalProps {
   project: Project;
@@ -12,24 +13,6 @@ interface ProjectDetailsModalProps {
 }
 
 export function ProjectDetailsModal({ project, isOpen, onClose }: ProjectDetailsModalProps) {
-  const fallbackMap: Record<string, string> = {
-    "Whats-app_appointment": "/projects/whatsapp-appointment.svg",
-    "IOT_parking_system": "/projects/iot-parking.svg",
-    "AI-Resume-Screening-System": "/projects/ai-resume-screening.png",
-    "Nerdy-AI-Studio": "/projects/nerdy-ai-studio.png",
-    "Imagine": "/projects/imagine.png",
-    "airesume-screening": "/projects/ai-resume-screening.png",
-    "File-Share": "/projects/file-share.svg",
-    "Benege-AI-Chat": "/projects/benege-ai-chat.svg",
-    "Student-Utils": "/projects/student-utils.svg",
-    "Smart-Emergency-Alert-System": "/projects/emergency-alert.svg",
-    "ToDo-List": "/projects/todo-list.svg",
-    "Weather": "/projects/weather.svg",
-    "Bitcoin-Price-Prediction": "/projects/bitcoin-prediction.svg",
-  };
-
-  const displayImg = project.image || (project.id ? fallbackMap[project.id] : undefined);
-
   return (
     <AnimatePresence>
       {isOpen && (
@@ -40,50 +23,42 @@ export function ProjectDetailsModal({ project, isOpen, onClose }: ProjectDetails
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/80 backdrop-blur-md"
+            className="fixed inset-0 bg-black/85 backdrop-blur-md"
           />
 
           {/* Modal Container */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 10 }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 10 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-3xl rounded-2xl border border-white/[0.1] bg-[#0c0c0e] p-6 sm:p-8 shadow-2xl overflow-hidden my-8"
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 w-full max-w-3xl rounded-xl border border-white/[0.12] bg-[#0B0B0B] p-6 sm:p-8 shadow-2xl overflow-hidden my-8"
           >
             {/* Close button */}
             <button
               onClick={onClose}
-              className="absolute right-5 top-5 p-2 rounded-full text-zinc-400 hover:text-white bg-zinc-800/60 hover:bg-zinc-800 border border-white/[0.08] transition-colors"
+              className="absolute right-5 top-5 z-20 p-2 rounded-full text-[#8F8F8A] hover:text-[#F4F4F2] bg-[#060606]/80 hover:bg-[#141414] border border-white/[0.1] transition-colors"
               aria-label="Close modal"
             >
               <X className="h-4 w-4" />
             </button>
 
-            {/* Project Image */}
-            {displayImg && (
-              <div className="relative aspect-video w-full rounded-xl overflow-hidden mb-6 border border-white/[0.08] bg-zinc-950">
-                <img
-                  src={displayImg}
-                  alt={project.name}
-                  className="w-full h-full object-cover object-top"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0e]/80 via-transparent to-transparent opacity-50" />
-              </div>
-            )}
+            {/* Code-rendered Project Visual (replaces AI PNG / static SVG) */}
+            <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden mb-6 border border-white/[0.09] bg-[#090909]">
+              <ProjectVisual slug={project.id || project.name} title={project.name} mode="showcase" />
+            </div>
 
             {/* Project Content */}
             <div className="space-y-6">
-              {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/[0.06]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/[0.08]">
                 <div className="space-y-1">
-                  <h2 className="text-2xl font-bold text-white tracking-tight">
+                  <h2 className="font-display text-2xl font-semibold text-[#F4F4F2] tracking-[-0.02em]">
                     {project.name}
                   </h2>
                   {project.year && (
-                    <div className="flex items-center text-xs text-zinc-400">
-                      <Calendar className="h-3.5 w-3.5 mr-1 text-zinc-500" />
-                      <span>{project.year}</span>
+                    <div className="flex items-center font-mono text-xs text-[#8F8F8A]">
+                      <Calendar className="h-3.5 w-3.5 mr-1.5 text-[#575753]" />
+                      <span className="tabular">{project.year}</span>
                     </div>
                   )}
                 </div>
@@ -94,67 +69,75 @@ export function ProjectDetailsModal({ project, isOpen, onClose }: ProjectDetails
                       href={project.gitURL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 rounded-full border border-white/10 hover:border-white/30 text-xs font-medium text-zinc-300 hover:text-white bg-zinc-800/40 hover:bg-zinc-800 transition-colors flex items-center gap-1.5"
+                      className="px-4 py-2 rounded-full border border-white/[0.14] hover:border-white/40 font-mono text-[11px] uppercase tracking-[0.08em] text-[#C7C7C2] hover:text-[#F4F4F2] transition-colors flex items-center gap-1.5"
                     >
                       <Github className="h-3.5 w-3.5" />
-                      <span>GitHub</span>
+                      <span>Code</span>
                     </a>
                   )}
-                  {project.liveURL && (
+                  {project.liveURL && project.liveURL !== project.gitURL && (
                     <a
                       href={project.liveURL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 rounded-full text-xs font-medium text-black bg-white hover:bg-zinc-200 transition-colors flex items-center gap-1.5 shadow-sm"
+                      className="px-4 py-2 rounded-full bg-[#F4F4F2] hover:bg-white font-mono text-[11px] uppercase tracking-[0.08em] font-semibold text-[#060606] transition-colors flex items-center gap-1.5"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
-                      <span>Live Demo</span>
+                      <span>Live</span>
                     </a>
                   )}
                 </div>
               </div>
 
-              {/* Description */}
-              <div className="space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  Overview
-                </h3>
-                <p className="text-sm text-zinc-300 leading-relaxed">
-                  {project.description}
-                </p>
-              </div>
+              <p className="text-sm text-[#C7C7C2] leading-relaxed">
+                {project.description}
+              </p>
 
-              {/* Technologies */}
-              <div className="space-y-2.5">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  Technologies
-                </h3>
-                <div className="flex flex-wrap gap-1.5">
-                  {project.technologies.map((tech) => (
+              {project.technologies && project.technologies.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {project.technologies.map((tech, idx) => (
                     <span
-                      key={tech}
-                      className="px-3 py-1 rounded-full text-xs font-medium bg-zinc-800/60 text-zinc-300 border border-white/[0.04]"
+                      key={idx}
+                      className="px-3 py-1 rounded-full font-mono text-[11px] border border-white/[0.09] text-[#8F8F8A]"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-              </div>
+              )}
 
-              {/* Features */}
               {project.features && project.features.length > 0 && (
-                <div className="space-y-2.5">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <div className="space-y-2.5 pt-2 border-t border-white/[0.08]">
+                  <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#575753]">
                     Key Features
                   </h3>
                   <ul className="space-y-2">
-                    {project.features.map((feature, index) => (
-                      <li key={index} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
-                        <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500 flex-shrink-0 mt-0.5" />
-                        <span>{feature}</span>
+                    {project.features.map((feat, idx) => (
+                      <li
+                        key={idx}
+                        className="text-xs sm:text-sm text-[#C7C7C2] flex items-start gap-2.5"
+                      >
+                        <span className="font-mono text-[10px] text-[#575753] mt-0.5 tabular">
+                          0{idx + 1}
+                        </span>
+                        <span>{feat}</span>
                       </li>
                     ))}
                   </ul>
+                </div>
+              )}
+
+              {project.liveURL && (
+                <div className="pt-2 flex justify-end">
+                  <a
+                    href={project.liveURL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="editorial-link font-mono text-[11px] uppercase tracking-[0.12em] text-[#F4F4F2] gap-1"
+                  >
+                    <span>Open Project</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               )}
             </div>

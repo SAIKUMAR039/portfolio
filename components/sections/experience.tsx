@@ -1,113 +1,107 @@
 "use client";
 
 import React from "react";
-import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
+import { EASE_EDITORIAL, FadeRise, SectionHeader } from "@/components/motion/primitives";
+
+const EXPERIENCE_BULLETS = [
+  "Participated in the end-to-end software development lifecycle including design, development, testing, debugging and deployment for production-facing features.",
+  "Built and maintained backend APIs and frontend components using JavaScript, React.js and Node.js with structured relational data.",
+  "Investigated application issues, documented findings and proposed code-level improvements with senior developers.",
+  "Debugged application issues and verified fixes to improve reliability, responsiveness and maintainability.",
+  "Collaborated with cross-functional teams under Agile practices to deliver customer-focused development tasks.",
+];
+
+const EXPERIENCE_TAGS = [
+  "JavaScript",
+  "React.js",
+  "Node.js",
+  "SQL",
+  "REST APIs",
+  "Debugging",
+  "Agile",
+  "Git",
+];
 
 export const ExperienceSection: React.FC = () => {
   return (
     <section
       id="experience"
-      className="py-20 sm:py-24 px-6 lg:px-8 border-t border-white/[0.08] relative"
+      className="py-24 sm:py-32 px-6 lg:px-10 max-w-7xl mx-auto border-t border-white/[0.08]"
     >
-      <div className="max-w-6xl mx-auto space-y-12">
-        {/* Section Header */}
-        <div className="max-w-2xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-            Work Experience
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Professional Experience
-          </h2>
-          <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-            Hands-on software development experience across the full application lifecycle.
-          </p>
-        </div>
+      <div className="space-y-14 sm:space-y-16">
+        <SectionHeader
+          index="03"
+          label="Experience"
+          title="Work History"
+          description="Hands-on production software engineering across frontend interfaces, backend APIs, and Agile delivery."
+        />
 
-        {/* Experience Card */}
-        <div className="p-7 sm:p-9 rounded-2xl border border-white/[0.08] bg-zinc-900/30 hover:border-white/15 transition-all duration-300">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* Left Column (5 Cols) */}
-            <div className="lg:col-span-5 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-medium bg-zinc-800/80 border border-white/[0.06] text-zinc-300">
-                <Briefcase className="w-3.5 h-3.5 text-zinc-400" />
-                <span>Internship</span>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Metadata Column */}
+          <FadeRise className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
+            <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8F8F8A]">
+              <span className="w-2 h-2 bg-[#F4F4F2]" />
+              <span>Internship</span>
+              <span className="text-[#575753]">·</span>
+              <span className="tabular">Jan 2025 — Sep 2025</span>
+            </div>
 
-              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <div className="space-y-2">
+              <h3 className="font-display text-3xl sm:text-4xl font-semibold text-[#F4F4F2] tracking-[-0.03em] leading-[1.08]">
                 Web Developer Intern
               </h3>
-
-              <div className="space-y-1 text-xs text-zinc-400">
-                <p className="font-semibold text-zinc-200 text-sm">
-                  VisionFame Pvt. Ltd.
-                </p>
-                <p className="flex items-center gap-1.5 text-zinc-400">
-                  <Calendar className="w-3.5 h-3.5 text-zinc-500" />
-                  <span>Jan 2025 – Sep 2025</span>
-                </p>
-                <p className="flex items-center gap-1.5 text-zinc-400">
-                  <MapPin className="w-3.5 h-3.5 text-zinc-500" />
-                  <span>Hyderabad, India</span>
-                </p>
-              </div>
+              <p className="text-lg text-[#C7C7C2] font-medium">
+                VisionFame Pvt. Ltd.
+              </p>
+              <p className="font-mono text-xs text-[#575753] uppercase tracking-[0.14em]">
+                Hyderabad, India
+              </p>
             </div>
 
-            {/* Right Column: Bullets from Resume (7 Cols) */}
-            <div className="lg:col-span-7 space-y-4">
-              <ul className="space-y-3">
-                <li className="text-sm text-zinc-300 leading-relaxed flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 flex-shrink-0 mt-2" />
-                  <span>
-                    Participated in the end-to-end software development lifecycle including design, development, testing, debugging and deployment for production-facing features.
-                  </span>
-                </li>
-                <li className="text-sm text-zinc-300 leading-relaxed flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 flex-shrink-0 mt-2" />
-                  <span>
-                    Built and maintained backend APIs and frontend components using JavaScript, React.js and Node.js with structured relational data.
-                  </span>
-                </li>
-                <li className="text-sm text-zinc-300 leading-relaxed flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 flex-shrink-0 mt-2" />
-                  <span>
-                    Investigated application issues, documented findings and proposed code-level improvements with senior developers.
-                  </span>
-                </li>
-                <li className="text-sm text-zinc-300 leading-relaxed flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 flex-shrink-0 mt-2" />
-                  <span>
-                    Debugged application issues and verified fixes to improve reliability, responsiveness and maintainability.
-                  </span>
-                </li>
-                <li className="text-sm text-zinc-300 leading-relaxed flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 flex-shrink-0 mt-2" />
-                  <span>
-                    Collaborated with cross-functional teams under Agile practices to deliver customer-focused development tasks.
-                  </span>
-                </li>
-              </ul>
-
-              {/* Technologies Used */}
-              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.04]">
-                {[
-                  "JavaScript",
-                  "React.js",
-                  "Node.js",
-                  "SQL",
-                  "REST APIs",
-                  "Debugging",
-                  "Agile",
-                  "Git",
-                ].map((tech, tIdx) => (
-                  <span
-                    key={tIdx}
-                    className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-zinc-800/60 text-zinc-300 border border-white/[0.04]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+            <div className="flex flex-wrap gap-2 pt-3 border-t border-white/[0.08]">
+              {EXPERIENCE_TAGS.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-2.5 py-1 rounded-full font-mono text-[11px] border border-white/[0.09] text-[#8F8F8A]"
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
+          </FadeRise>
+
+          {/* Right Vertical Timeline & Details */}
+          <div className="lg:col-span-7 relative pl-6 sm:pl-10">
+            {/* Scroll-drawn vertical hairline rule */}
+            <motion.div
+              initial={{ scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.9, ease: EASE_EDITORIAL }}
+              className="absolute left-0 top-1 bottom-1 w-px bg-white/[0.16] origin-top"
+            />
+
+            <ul className="space-y-6">
+              {EXPERIENCE_BULLETS.map((bullet, idx) => (
+                <FadeRise
+                  key={idx}
+                  delay={idx * 0.08}
+                  className="relative group"
+                >
+                  <li className="text-sm sm:text-[15px] text-[#C7C7C2] leading-relaxed">
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-[27px] sm:-left-[43px] top-2.5 w-1.5 h-1.5 rounded-full bg-[#575753] group-hover:bg-[#F4F4F2] transition-colors"
+                    />
+                    <span className="font-mono text-[10px] text-[#575753] mr-3 tabular">
+                      0{idx + 1}
+                    </span>
+                    {bullet}
+                  </li>
+                </FadeRise>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

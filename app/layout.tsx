@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "sonner";
 import { PortfolioProvider } from "@/context/portfolio-context";
@@ -8,11 +8,20 @@ import { PortfolioProvider } from "@/context/portfolio-context";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+  display: "swap",
 });
 
 const siteUrl = "https://saikumarthota.site";
@@ -193,7 +202,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans`}>
+      <body
+        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans bg-[#060606] text-[#F4F4F2]`}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -201,8 +212,9 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <PortfolioProvider>
+            <div className="noise-overlay" aria-hidden="true" />
             {children}
-            <Toaster />
+            <Toaster theme="dark" />
           </PortfolioProvider>
         </ThemeProvider>
       </body>

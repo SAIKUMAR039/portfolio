@@ -1,9 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import { ArrowUpRight, Copy, Check, Mail, Github, Linkedin } from "lucide-react";
 import { usePortfolio } from "@/context/portfolio-context";
+import {
+  FadeRise,
+  Magnetic,
+  MaskedReveal,
+  ScrambleText,
+  SectionHeader,
+  SpotlightSurface,
+} from "@/components/motion/primitives";
 
 export const ContactSection: React.FC = () => {
   const { portfolioData } = usePortfolio();
@@ -16,99 +23,133 @@ export const ContactSection: React.FC = () => {
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(email);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopied(false), 2200);
   };
 
-  const contactLinks = [
+  const channels = [
     {
-      label: "Email",
+      index: "01",
+      label: "Direct Mail",
       value: email,
       href: `mailto:${email}`,
       icon: Mail,
     },
     {
-      label: "GitHub",
+      index: "02",
+      label: "Source Code",
       value: "github.com/SAIKUMAR039",
       href: socials?.github || "https://github.com/SAIKUMAR039",
       icon: Github,
     },
     {
-      label: "LinkedIn",
+      index: "03",
+      label: "Network",
       value: "linkedin.com/in/sai-kumar-thota",
-      href: socials?.linkedin || "https://www.linkedin.com/in/sai-kumar-thota-101764252/",
+      href:
+        socials?.linkedin ||
+        "https://www.linkedin.com/in/sai-kumar-thota-101764252/",
       icon: Linkedin,
     },
   ];
 
   return (
-    <section id="contact" className="py-24 sm:py-28 px-6 lg:px-8 border-t border-white/[0.08] relative">
-      <div className="max-w-6xl mx-auto space-y-12">
-        
-        {/* Main Pitch */}
-        <div className="max-w-3xl space-y-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-            Contact
-          </p>
-          <h2 className="text-4xl sm:text-6xl font-bold text-white tracking-tight leading-[1.08]">
-            Let’s build something useful.
-          </h2>
-          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
-            I’m currently open to software engineering opportunities, collaborations, and interesting products to work on.
-          </p>
+    <section
+      id="contact"
+      className="pt-24 sm:pt-32 pb-20 sm:pb-24 px-6 lg:px-10 max-w-7xl mx-auto border-t border-white/[0.08]"
+    >
+      <div className="space-y-14 sm:space-y-16">
+        <SectionHeader
+          index="07"
+          label="Contact"
+          title="Start a Conversation"
+        />
 
-          {/* Primary Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3.5 pt-2">
-            <a
-              href={`mailto:${email}`}
-              className="px-6 py-3.5 bg-white hover:bg-zinc-200 text-black text-sm font-semibold rounded-full transition-all duration-200 flex items-center gap-2 shadow-sm"
-            >
-              <Mail className="w-4 h-4" />
-              <span>Send an email</span>
-            </a>
-
-            <button
-              onClick={handleCopyEmail}
-              className="px-5 py-3.5 rounded-full border border-white/15 hover:border-white/40 text-zinc-200 hover:text-white text-sm font-medium transition-all duration-200 bg-zinc-900/40 hover:bg-zinc-900/80 flex items-center gap-2"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-4 h-4 text-emerald-400" />
-                  <span className="text-emerald-400 font-medium">Email copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4 text-zinc-400" />
-                  <span>Copy email address</span>
-                </>
-              )}
-            </button>
+        <div className="space-y-8 max-w-4xl">
+          <div className="font-display font-semibold text-[#F4F4F2] tracking-[-0.04em] leading-[0.98] text-[clamp(2.5rem,6.8vw,5.4rem)]">
+            <MaskedReveal>
+              <span className="block">Let’s build</span>
+            </MaskedReveal>
+            <MaskedReveal delay={0.1}>
+              <span className="block text-[#8F8F8A]">something that lasts.</span>
+            </MaskedReveal>
           </div>
+
+          <FadeRise delay={0.18}>
+            <p className="text-sm sm:text-lg text-[#8F8F8A] leading-relaxed max-w-2xl">
+              Open to software engineering roles, full-stack collaborations, and
+              interesting systems to build from first principles.
+            </p>
+          </FadeRise>
+
+          {/* Actions */}
+          <FadeRise delay={0.24} className="flex flex-wrap items-center gap-3 pt-2">
+            <Magnetic strength={0.22}>
+              <a
+                href={`mailto:${email}`}
+                className="group px-7 py-4 bg-[#F4F4F2] hover:bg-white text-[#060606] text-xs font-mono uppercase tracking-[0.1em] font-semibold rounded-full transition-colors flex items-center gap-2.5"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Send an Email</span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </Magnetic>
+
+            <Magnetic strength={0.16}>
+              <button
+                onClick={handleCopyEmail}
+                className="px-6 py-4 rounded-full border border-white/[0.16] hover:border-white/45 text-[#F4F4F2] text-xs font-mono uppercase tracking-[0.1em] transition-colors bg-transparent hover:bg-white/[0.04] flex items-center gap-2.5"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[#F4F4F2]" />
+                    <ScrambleText text="Copied to clipboard" triggerOnMount triggerOnHover={false} />
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5 text-[#8F8F8A]" />
+                    <span>Copy Email</span>
+                  </>
+                )}
+              </button>
+            </Magnetic>
+          </FadeRise>
         </div>
 
-        {/* 3-Card Understated Contact Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          {contactLinks.map((card, idx) => {
+        {/* 3-Column Monochrome Channel Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4">
+          {channels.map((card, idx) => {
             const Icon = card.icon;
             return (
-              <a
-                key={idx}
-                href={card.href}
-                target={card.href.startsWith("http") ? "_blank" : undefined}
-                rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="p-6 rounded-2xl border border-white/[0.08] bg-zinc-900/30 hover:border-white/20 hover:bg-zinc-900/60 transition-all duration-200 flex flex-col justify-between space-y-4 group"
-              >
-                <div className="flex items-center justify-between text-xs text-zinc-400">
-                  <span className="font-medium text-zinc-300">{card.label}</span>
-                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors" />
-                </div>
-                <div className="text-sm font-medium text-white tracking-tight truncate">
-                  {card.value}
-                </div>
-              </a>
+              <FadeRise key={card.index} delay={idx * 0.08}>
+                <a
+                  href={card.href}
+                  target={card.href.startsWith("http") ? "_blank" : undefined}
+                  rel={
+                    card.href.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  className="block rounded-xl border border-white/[0.09] hover:border-white/30 bg-[#0B0B0B] transition-colors duration-300 group overflow-hidden"
+                >
+                  <SpotlightSurface className="p-6 sm:p-7 flex flex-col justify-between gap-8">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2.5 font-mono text-[10px] tracking-[0.18em] uppercase text-[#8F8F8A]">
+                        <span className="text-[#575753] tabular">{card.index}</span>
+                        <span>/</span>
+                        <Icon className="w-3.5 h-3.5" />
+                        <span>{card.label}</span>
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 text-[#575753] group-hover:text-[#F4F4F2] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
+                    <div className="font-display text-base sm:text-lg text-[#F4F4F2] tracking-[-0.015em] truncate">
+                      {card.value}
+                    </div>
+                  </SpotlightSurface>
+                </a>
+              </FadeRise>
             );
           })}
         </div>
-
       </div>
     </section>
   );

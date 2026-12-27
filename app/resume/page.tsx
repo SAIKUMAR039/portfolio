@@ -2,24 +2,24 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
-import { 
-  ArrowLeft, 
-  Download, 
-  Copy, 
-  Check, 
-  ExternalLink, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Globe, 
-  Github, 
+import {
+  ArrowLeft,
+  Download,
+  Copy,
+  Check,
+  ExternalLink,
+  Mail,
+  Phone,
+  MapPin,
+  Globe,
+  Github,
   Linkedin,
   Loader2,
   Award,
   CheckCircle2,
   ZoomIn,
   ZoomOut,
-  RotateCcw
+  RotateCcw,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -172,24 +172,22 @@ HONORS & VERIFIED CERTIFICATIONS
   };
 
   return (
-    <div className="min-h-screen bg-[#07080b] text-zinc-100 flex flex-col font-sans selection:bg-blue-600/30 selection:text-white">
-      {/* Precision Print Styles ensuring absolute 1-Page A4 output */}
+    <div className="min-h-screen bg-[#060606] text-[#F4F4F2] flex flex-col font-sans selection:bg-[#F4F4F2] selection:text-[#060606]">
+      {/* Precision Monochrome Print Styles ensuring absolute 1-Page A4 output */}
       <style jsx global>{`
         .cv-paper {
           background-color: #ffffff !important;
-          color: #0f172a !important;
+          color: #0a0a0a !important;
         }
-        .cv-text-950 { color: #020617 !important; }
-        .cv-text-900 { color: #0f172a !important; }
-        .cv-text-800 { color: #1e293b !important; }
-        .cv-text-700 { color: #334155 !important; }
-        .cv-text-600 { color: #475569 !important; }
-        .cv-text-500 { color: #64748b !important; }
-        .cv-text-blue { color: #1d4ed8 !important; }
-        .cv-border-slate { border-color: #e2e8f0 !important; }
-        .cv-border-dark { border-color: #cbd5e1 !important; }
-        .cv-bg-slate-50 { background-color: #f8fafc !important; }
-        .cv-bg-blue-50 { background-color: #eff6ff !important; }
+        .cv-ink-950 { color: #050505 !important; }
+        .cv-ink-900 { color: #111111 !important; }
+        .cv-ink-800 { color: #262626 !important; }
+        .cv-ink-700 { color: #404040 !important; }
+        .cv-ink-600 { color: #525252 !important; }
+        .cv-ink-500 { color: #737373 !important; }
+        .cv-border-light { border-color: #e5e5e5 !important; }
+        .cv-border-dark { border-color: #d4d4d4 !important; }
+        .cv-bg-subtle { background-color: #f5f5f4 !important; }
 
         @media print {
           @page {
@@ -200,7 +198,7 @@ HONORS & VERIFIED CERTIFICATIONS
             margin: 0 !important;
             padding: 0 !important;
             background: #ffffff !important;
-            color: #0f172a !important;
+            color: #0a0a0a !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
             width: 210mm !important;
@@ -220,7 +218,7 @@ HONORS & VERIFIED CERTIFICATIONS
             border: none !important;
             border-radius: 0 !important;
             background: #ffffff !important;
-            color: #0f172a !important;
+            color: #0a0a0a !important;
             overflow: hidden !important;
             page-break-after: avoid !important;
             page-break-before: avoid !important;
@@ -231,36 +229,35 @@ HONORS & VERIFIED CERTIFICATIONS
         }
       `}</style>
 
-      {/* Studio Header (ATS removed as requested) */}
-      <header className="no-print sticky top-0 z-50 bg-[#090a0f]/90 backdrop-blur-xl border-b border-white/[0.08] px-4 sm:px-8 py-3">
+      {/* Monochrome Studio Header */}
+      <header className="no-print sticky top-0 z-50 bg-[#060606]/90 backdrop-blur-xl border-b border-white/[0.09] px-4 sm:px-8 py-3">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          
           {/* Left: Back Link */}
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white bg-zinc-900/90 border border-white/10 hover:border-white/25 transition-all shadow-sm"
+              className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-[0.08em] text-[#C7C7C2] hover:text-[#F4F4F2] bg-[#0C0C0C] border border-white/[0.12] hover:border-white/30 transition-all"
             >
               <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
-              <span>Back to Portfolio</span>
+              <span>Portfolio</span>
             </Link>
           </div>
 
           {/* Center: Live Zoom Controller */}
-          <div className="hidden md:flex items-center gap-1 bg-zinc-900/80 border border-white/10 px-2 py-1 rounded-full text-xs text-zinc-300">
+          <div className="hidden md:flex items-center gap-1 bg-[#0C0C0C] border border-white/[0.12] px-2 py-1 rounded-full text-xs text-[#C7C7C2]">
             <button
               onClick={handleZoomOut}
-              className="p-1 hover:text-white hover:bg-zinc-800 rounded-full transition-colors"
+              className="p-1 hover:text-[#F4F4F2] hover:bg-white/[0.06] rounded-full transition-colors"
               title="Zoom Out"
             >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
-            <span className="px-2 font-mono text-[11px] text-zinc-400 min-w-[42px] text-center">
+            <span className="px-2 font-mono text-[11px] text-[#8F8F8A] tabular min-w-[44px] text-center">
               {Math.round(scale * 100)}%
             </span>
             <button
               onClick={handleZoomIn}
-              className="p-1 hover:text-white hover:bg-zinc-800 rounded-full transition-colors"
+              className="p-1 hover:text-[#F4F4F2] hover:bg-white/[0.06] rounded-full transition-colors"
               title="Zoom In"
             >
               <ZoomIn className="w-3.5 h-3.5" />
@@ -268,7 +265,7 @@ HONORS & VERIFIED CERTIFICATIONS
             {userZoom !== null && (
               <button
                 onClick={handleResetZoom}
-                className="ml-1 p-1 hover:text-white hover:bg-zinc-800 rounded-full transition-colors text-zinc-400"
+                className="ml-1 p-1 hover:text-[#F4F4F2] hover:bg-white/[0.06] rounded-full transition-colors text-[#8F8F8A]"
                 title="Reset Fit"
               >
                 <RotateCcw className="w-3 h-3" />
@@ -278,40 +275,38 @@ HONORS & VERIFIED CERTIFICATIONS
 
           {/* Right: Actions */}
           <div className="flex items-center gap-2">
-            {/* Copy Plain Text button */}
             <button
               onClick={handleCopyPlainText}
-              className="px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white bg-zinc-900/90 border border-white/10 hover:border-white/20 transition-all flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-[0.06em] text-[#C7C7C2] hover:text-[#F4F4F2] bg-[#0C0C0C] border border-white/[0.12] hover:border-white/30 transition-all flex items-center gap-1.5"
               title="Copy plain-text format"
             >
               {copiedText ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="text-emerald-400 font-semibold">Copied!</span>
+                  <Check className="w-3.5 h-3.5 text-[#F4F4F2]" />
+                  <span className="text-[#F4F4F2] font-semibold">Copied</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-3.5 h-3.5 text-zinc-400" />
-                  <span>Copy Plain Text</span>
+                  <Copy className="w-3.5 h-3.5 text-[#8F8F8A]" />
+                  <span>Copy Text</span>
                 </>
               )}
             </button>
 
-            {/* Direct Save as PDF (A4) - Directly saves PDF, no dialogue box */}
             <button
               onClick={handleSavePDF}
               disabled={isExporting}
-              className="px-4 py-1.5 rounded-full text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-all shadow-md shadow-blue-600/20 flex items-center gap-1.5 disabled:opacity-60 cursor-pointer"
+              className="px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-[0.06em] font-semibold text-[#060606] bg-[#F4F4F2] hover:bg-white transition-all flex items-center gap-1.5 disabled:opacity-60 cursor-pointer"
             >
               {isExporting ? (
                 <>
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Saving PDF...</span>
+                  <span>Exporting...</span>
                 </>
               ) : (
                 <>
                   <Download className="w-3.5 h-3.5" />
-                  <span>Save as PDF (A4)</span>
+                  <span>Save PDF (A4)</span>
                 </>
               )}
             </button>
@@ -320,11 +315,12 @@ HONORS & VERIFIED CERTIFICATIONS
       </header>
 
       {/* Studio Workspace Canvas */}
-      <main className="flex-1 flex flex-col items-center justify-start py-6 sm:py-8 px-2 sm:px-4 overflow-x-auto relative">
-        
-        {/* Subtle Architectural Grid & Glow Backdrop */}
-        <div className="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-blue-600/5 blur-[120px] rounded-full pointer-events-none" />
+      <main className="flex-1 flex flex-col items-center justify-start py-6 sm:py-10 px-2 sm:px-4 overflow-x-auto relative">
+        {/* Subtle monochrome radial halo */}
+        <div
+          aria-hidden="true"
+          className="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[420px] bg-white/[0.025] blur-[120px] rounded-full pointer-events-none"
+        />
 
         {/* Scaled Viewport Container */}
         <div
@@ -334,7 +330,7 @@ HONORS & VERIFIED CERTIFICATIONS
           }}
           className="relative flex justify-center z-10 transition-all duration-200"
         >
-          {/* THE RESUME A4 SHEET (Fixed 794px × 1122px) */}
+          {/* THE MONOCHROME A4 RESUME SHEET (Fixed 794px × 1122px) */}
           <div
             ref={resumeRef}
             id="resume-sheet"
@@ -342,155 +338,147 @@ HONORS & VERIFIED CERTIFICATIONS
               transform: scale < 1 ? `scale(${scale})` : "none",
               transformOrigin: "top center",
             }}
-            className="cv-paper cv-print-target w-[794px] h-[1122px] max-h-[1122px] min-h-[1122px] bg-white text-slate-900 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] rounded-sm p-[24px_34px] flex flex-col justify-between box-border overflow-hidden select-text border border-slate-200"
+            className="cv-paper cv-print-target w-[794px] h-[1122px] max-h-[1122px] min-h-[1122px] bg-white text-neutral-900 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)] rounded-sm p-[24px_34px] flex flex-col justify-between box-border overflow-hidden select-text border border-neutral-200"
           >
-            {/* ============================================================ */}
-            {/* HEADER: EXECUTIVE SDE IDENTITY                               */}
-            {/* ============================================================ */}
-            <header className="border-b border-slate-300 pb-2.5">
+            {/* HEADER */}
+            <header className="border-b-2 border-neutral-950 pb-2.5">
               <div className="flex items-start justify-between">
                 <div>
-                  <h1 className="cv-text-950 text-[26px] font-black tracking-tight leading-none uppercase">
+                  <h1 className="cv-ink-950 font-display text-[26px] font-bold tracking-tight leading-none uppercase">
                     Sai Kumar Thota
                   </h1>
-                  <p className="cv-text-blue text-[13px] font-bold tracking-wide mt-1">
-                    Software Engineer <span className="cv-text-600 font-normal">|</span> Full Stack &amp; Practical AI Systems
+                  <p className="cv-ink-700 text-[12.5px] font-semibold tracking-wide mt-1">
+                    Software Engineer <span className="cv-ink-500 font-normal">|</span> Full Stack &amp; Practical AI Systems
                   </p>
                 </div>
-                
-                {/* Status chip */}
+
+                {/* Status chip (monochrome) */}
                 <div className="text-right">
-                  <span className="inline-flex items-center gap-1.5 cv-bg-slate-50 border cv-border-dark cv-text-800 text-[10px] font-mono font-semibold px-2.5 py-1 rounded">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  <span className="inline-flex items-center gap-1.5 cv-bg-subtle border cv-border-dark cv-ink-900 text-[9.5px] font-mono font-semibold px-2.5 py-1 rounded-sm uppercase tracking-wider">
+                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-900" />
                     Available for SDE Roles
                   </span>
                 </div>
               </div>
 
               {/* Contact Information Strip */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] cv-text-700 mt-2 font-medium">
-                <span className="inline-flex items-center gap-1 cv-text-800">
-                  <MapPin className="w-3 h-3 cv-text-500" />
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] cv-ink-700 mt-2 font-medium">
+                <span className="inline-flex items-center gap-1 cv-ink-800">
+                  <MapPin className="w-3 h-3 cv-ink-500" />
                   <span>Hyderabad, India</span>
                 </span>
-                <span className="cv-text-500">•</span>
-                <span className="inline-flex items-center gap-1 cv-text-800">
-                  <Phone className="w-3 h-3 cv-text-500" />
+                <span className="cv-ink-500">·</span>
+                <span className="inline-flex items-center gap-1 cv-ink-800">
+                  <Phone className="w-3 h-3 cv-ink-500" />
                   <span>+91 90590 81173</span>
                 </span>
-                <span className="cv-text-500">•</span>
-                <a 
-                  href="mailto:saikumarthota2004@gmail.com" 
-                  className="inline-flex items-center gap-1 cv-text-800 hover:text-blue-700 font-semibold"
+                <span className="cv-ink-500">·</span>
+                <a
+                  href="mailto:saikumarthota2004@gmail.com"
+                  className="inline-flex items-center gap-1 cv-ink-950 hover:underline font-semibold"
                 >
-                  <Mail className="w-3 h-3 cv-text-500" />
+                  <Mail className="w-3 h-3 cv-ink-600" />
                   <span>saikumarthota2004@gmail.com</span>
                 </a>
-                <span className="cv-text-500">•</span>
-                <a 
-                  href="https://linkedin.com/in/sai-kumar-thota-101764252" 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="inline-flex items-center gap-1 cv-text-blue hover:underline font-semibold"
+                <span className="cv-ink-500">·</span>
+                <a
+                  href="https://linkedin.com/in/sai-kumar-thota-101764252"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 cv-ink-950 hover:underline font-semibold"
                 >
-                  <Linkedin className="w-3 h-3 cv-text-blue" />
+                  <Linkedin className="w-3 h-3 cv-ink-700" />
                   <span>linkedin.com/in/sai-kumar-thota</span>
                 </a>
-                <span className="cv-text-500">•</span>
-                <a 
-                  href="https://github.com/SAIKUMAR039" 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="inline-flex items-center gap-1 cv-text-800 hover:text-blue-700 font-semibold"
+                <span className="cv-ink-500">·</span>
+                <a
+                  href="https://github.com/SAIKUMAR039"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 cv-ink-950 hover:underline font-semibold"
                 >
-                  <Github className="w-3 h-3 cv-text-700" />
+                  <Github className="w-3 h-3 cv-ink-700" />
                   <span>github.com/SAIKUMAR039</span>
                 </a>
-                <span className="cv-text-500">•</span>
-                <a 
-                  href="https://saikumarthota.site" 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="inline-flex items-center gap-1 cv-text-blue hover:underline font-semibold"
+                <span className="cv-ink-500">·</span>
+                <a
+                  href="https://saikumarthota.site"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 cv-ink-950 hover:underline font-semibold"
                 >
-                  <Globe className="w-3 h-3 cv-text-blue" />
+                  <Globe className="w-3 h-3 cv-ink-700" />
                   <span>saikumarthota.site</span>
                 </a>
               </div>
             </header>
 
-            {/* ============================================================ */}
-            {/* SECTION 1: PROFESSIONAL SUMMARY                              */}
-            {/* ============================================================ */}
+            {/* SECTION 1: PROFESSIONAL SUMMARY */}
             <section className="pt-2">
-              <div className="flex items-center gap-2 border-b-2 border-slate-900 pb-0.5 mb-1.5">
-                <h2 className="cv-text-950 text-[11px] font-black tracking-wider uppercase">
-                  Professional Summary
+              <div className="flex items-center gap-2 border-b border-neutral-900 pb-0.5 mb-1.5">
+                <h2 className="cv-ink-950 font-mono text-[10.5px] font-bold tracking-[0.14em] uppercase">
+                  01 / Professional Summary
                 </h2>
               </div>
-              <p className="cv-text-800 text-[10.5px] leading-[1.48] text-justify">
-                Software Engineer with proven experience designing and delivering full-stack web applications, asynchronous REST APIs, and applied AI systems. Proficient in <strong className="cv-text-950 font-bold">Python, React.js, TypeScript, Node.js, FastAPI</strong>, and relational database modeling with PostgreSQL and SQL. Recognized as a <strong className="cv-text-950 font-bold">National Finalist in Tata Technologies InnoVent 2026</strong>. Strong foundation in data structures, algorithms, debugging, and Agile engineering practices with a consistent record of shipping robust, production-facing features.
+              <p className="cv-ink-800 text-[10.5px] leading-[1.48] text-justify">
+                Software Engineer with proven experience designing and delivering full-stack web applications, asynchronous REST APIs, and applied AI systems. Proficient in <strong className="cv-ink-950 font-bold">Python, React.js, TypeScript, Node.js, FastAPI</strong>, and relational database modeling with PostgreSQL and SQL. Recognized as a <strong className="cv-ink-950 font-bold">National Finalist in Tata Technologies InnoVent 2026</strong>. Strong foundation in data structures, algorithms, debugging, and Agile engineering practices with a consistent record of shipping robust, production-facing features.
               </p>
             </section>
 
-            {/* ============================================================ */}
-            {/* SECTION 2: TECHNICAL SKILLS                                  */}
-            {/* ============================================================ */}
+            {/* SECTION 2: TECHNICAL SKILLS */}
             <section className="pt-1.5">
-              <div className="flex items-center gap-2 border-b-2 border-slate-900 pb-0.5 mb-1.5">
-                <h2 className="cv-text-950 text-[11px] font-black tracking-wider uppercase">
-                  Technical Skills
+              <div className="flex items-center gap-2 border-b border-neutral-900 pb-0.5 mb-1.5">
+                <h2 className="cv-ink-950 font-mono text-[10.5px] font-bold tracking-[0.14em] uppercase">
+                  02 / Technical Skills
                 </h2>
               </div>
-              <div className="flex flex-col gap-1 text-[10.5px] cv-text-800 leading-snug">
+              <div className="flex flex-col gap-1 text-[10.5px] cv-ink-800 leading-snug">
                 <div className="flex">
-                  <span className="cv-text-950 font-bold w-[145px] shrink-0">Programming Languages:</span>
-                  <span className="cv-text-800">Python, TypeScript, JavaScript (ES6+), SQL, Java, HTML5, CSS3</span>
+                  <span className="cv-ink-950 font-bold w-[150px] shrink-0">Programming Languages:</span>
+                  <span className="cv-ink-800">Python, TypeScript, JavaScript (ES6+), SQL, Java, HTML5, CSS3</span>
                 </div>
                 <div className="flex">
-                  <span className="cv-text-950 font-bold w-[145px] shrink-0">Frontend Development:</span>
-                  <span className="cv-text-800">React.js, Next.js, Tailwind CSS, Framer Motion, Redux / Context API, Responsive Design</span>
+                  <span className="cv-ink-950 font-bold w-[150px] shrink-0">Frontend Development:</span>
+                  <span className="cv-ink-800">React.js, Next.js, Tailwind CSS, Framer Motion, Redux / Context API, Responsive Design</span>
                 </div>
                 <div className="flex">
-                  <span className="cv-text-950 font-bold w-[145px] shrink-0">Backend &amp; APIs:</span>
-                  <span className="cv-text-800">FastAPI, Node.js, Express.js, RESTful APIs, Django, Microservices Architecture</span>
+                  <span className="cv-ink-950 font-bold w-[150px] shrink-0">Backend &amp; APIs:</span>
+                  <span className="cv-ink-800">FastAPI, Node.js, Express.js, RESTful APIs, Django, Microservices Architecture</span>
                 </div>
                 <div className="flex">
-                  <span className="cv-text-950 font-bold w-[145px] shrink-0">Databases &amp; Cloud:</span>
-                  <span className="cv-text-800">PostgreSQL, MySQL, Supabase, MongoDB, AWS (EC2, S3, VPC), Oracle Cloud (OCI)</span>
+                  <span className="cv-ink-950 font-bold w-[150px] shrink-0">Databases &amp; Cloud:</span>
+                  <span className="cv-ink-800">PostgreSQL, MySQL, Supabase, MongoDB, AWS (EC2, S3, VPC), Oracle Cloud (OCI)</span>
                 </div>
                 <div className="flex">
-                  <span className="cv-text-950 font-bold w-[145px] shrink-0">Tools &amp; Practices:</span>
-                  <span className="cv-text-800">Git, GitHub, Docker basics, Linux, Postman, Agile/Scrum, OOP, System Debugging</span>
+                  <span className="cv-ink-950 font-bold w-[150px] shrink-0">Tools &amp; Practices:</span>
+                  <span className="cv-ink-800">Git, GitHub, Docker basics, Linux, Postman, Agile/Scrum, OOP, System Debugging</span>
                 </div>
               </div>
             </section>
 
-            {/* ============================================================ */}
-            {/* SECTION 3: WORK EXPERIENCE                                   */}
-            {/* ============================================================ */}
+            {/* SECTION 3: WORK EXPERIENCE */}
             <section className="pt-1.5">
-              <div className="flex items-center gap-2 border-b-2 border-slate-900 pb-0.5 mb-1.5">
-                <h2 className="cv-text-950 text-[11px] font-black tracking-wider uppercase">
-                  Work Experience
+              <div className="flex items-center gap-2 border-b border-neutral-900 pb-0.5 mb-1.5">
+                <h2 className="cv-ink-950 font-mono text-[10.5px] font-bold tracking-[0.14em] uppercase">
+                  03 / Work Experience
                 </h2>
               </div>
               <div className="space-y-1">
                 <div className="flex items-baseline justify-between">
                   <div>
-                    <span className="cv-text-950 text-[11.5px] font-extrabold">Web Developer Intern</span>
-                    <span className="cv-text-500 mx-1.5 font-normal">|</span>
-                    <span className="cv-text-blue text-[11.5px] font-bold">VisionFame Pvt. Ltd.</span>
+                    <span className="cv-ink-950 text-[11.5px] font-extrabold">Web Developer Intern</span>
+                    <span className="cv-ink-500 mx-1.5 font-normal">|</span>
+                    <span className="cv-ink-800 text-[11.5px] font-bold">VisionFame Pvt. Ltd.</span>
                   </div>
-                  <div className="cv-text-600 text-[10px] font-semibold text-right">
+                  <div className="cv-ink-600 text-[10px] font-mono font-medium text-right">
                     <span>Jan 2025 – Sep 2025</span>
-                    <span className="cv-text-500 mx-1">•</span>
+                    <span className="cv-ink-500 mx-1">·</span>
                     <span>Hyderabad, India</span>
                   </div>
                 </div>
-                <ul className="list-disc ml-4 space-y-0.5 text-[10px] cv-text-800 leading-[1.42]">
+                <ul className="list-disc ml-4 space-y-0.5 text-[10px] cv-ink-800 leading-[1.42]">
                   <li>
-                    Engineered production-facing web applications and backend REST APIs using <strong className="cv-text-950 font-bold">JavaScript, React.js, Node.js</strong>, and relational SQL databases.
+                    Engineered production-facing web applications and backend REST APIs using <strong className="cv-ink-950 font-bold">JavaScript, React.js, Node.js</strong>, and relational SQL databases.
                   </li>
                   <li>
                     Participated across the full SDLC lifecycle: requirements breakdown, schema design, API endpoint testing, debugging, and feature deployment.
@@ -505,13 +493,11 @@ HONORS & VERIFIED CERTIFICATIONS
               </div>
             </section>
 
-            {/* ============================================================ */}
-            {/* SECTION 4: FEATURED PROJECTS                                 */}
-            {/* ============================================================ */}
+            {/* SECTION 4: FEATURED PROJECTS */}
             <section className="pt-1.5">
-              <div className="flex items-center gap-2 border-b-2 border-slate-900 pb-0.5 mb-1.5">
-                <h2 className="cv-text-950 text-[11px] font-black tracking-wider uppercase">
-                  Featured Software Engineering Projects
+              <div className="flex items-center gap-2 border-b border-neutral-900 pb-0.5 mb-1.5">
+                <h2 className="cv-ink-950 font-mono text-[10.5px] font-bold tracking-[0.14em] uppercase">
+                  04 / Featured Software Engineering Projects
                 </h2>
               </div>
               <div className="space-y-1.5">
@@ -519,21 +505,21 @@ HONORS & VERIFIED CERTIFICATIONS
                 <div>
                   <div className="flex items-baseline justify-between">
                     <div>
-                      <span className="cv-text-950 text-[11px] font-bold">AI Resume Screening System</span>
-                      <span className="cv-text-500 mx-1.5">|</span>
-                      <span className="text-[10px] font-mono cv-text-600 font-medium">FastAPI, Python, spaCy, React.js, PostgreSQL</span>
+                      <span className="cv-ink-950 text-[11px] font-bold">AI Resume Screening System</span>
+                      <span className="cv-ink-500 mx-1.5">|</span>
+                      <span className="text-[9.5px] font-mono cv-ink-600 font-medium">FastAPI, Python, spaCy, React.js, PostgreSQL</span>
                     </div>
-                    <a 
-                      href="https://ai-resume-screening-plum.vercel.app/" 
-                      target="_blank" 
-                      rel="noreferrer" 
-                      className="cv-text-blue text-[9.5px] font-bold hover:underline inline-flex items-center gap-0.5"
+                    <a
+                      href="https://ai-resume-screening-plum.vercel.app/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="cv-ink-950 font-mono text-[9.5px] font-semibold hover:underline inline-flex items-center gap-0.5"
                     >
-                      <span>Live App</span>
+                      <span>Live</span>
                       <ExternalLink className="w-2.5 h-2.5" />
                     </a>
                   </div>
-                  <ul className="list-disc ml-4 mt-0.5 space-y-0.5 text-[10px] cv-text-800 leading-[1.4]">
+                  <ul className="list-disc ml-4 mt-0.5 space-y-0.5 text-[10px] cv-ink-800 leading-[1.4]">
                     <li>
                       Architected an NLP-driven resume screening and ranking pipeline that extracts candidate competencies and computes weighted semantic relevance against job descriptions using spaCy.
                     </li>
@@ -547,21 +533,21 @@ HONORS & VERIFIED CERTIFICATIONS
                 <div>
                   <div className="flex items-baseline justify-between">
                     <div>
-                      <span className="cv-text-950 text-[11px] font-bold">WhatsApp Appointment Booking System</span>
-                      <span className="cv-text-500 mx-1.5">|</span>
-                      <span className="text-[10px] font-mono cv-text-600 font-medium">Next.js, React.js, TypeScript, Tailwind CSS</span>
+                      <span className="cv-ink-950 text-[11px] font-bold">WhatsApp Appointment Booking System</span>
+                      <span className="cv-ink-500 mx-1.5">|</span>
+                      <span className="text-[9.5px] font-mono cv-ink-600 font-medium">Next.js, React.js, TypeScript, Tailwind CSS</span>
                     </div>
-                    <a 
-                      href="https://whats-app-appointment.vercel.app/" 
-                      target="_blank" 
-                      rel="noreferrer" 
-                      className="cv-text-blue text-[9.5px] font-bold hover:underline inline-flex items-center gap-0.5"
+                    <a
+                      href="https://whats-app-appointment.vercel.app/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="cv-ink-950 font-mono text-[9.5px] font-semibold hover:underline inline-flex items-center gap-0.5"
                     >
-                      <span>Live App</span>
+                      <span>Live</span>
                       <ExternalLink className="w-2.5 h-2.5" />
                     </a>
                   </div>
-                  <ul className="list-disc ml-4 mt-0.5 space-y-0.5 text-[10px] cv-text-800 leading-[1.4]">
+                  <ul className="list-disc ml-4 mt-0.5 space-y-0.5 text-[10px] cv-ink-800 leading-[1.4]">
                     <li>
                       Developed a lightweight, mobile-responsive web scheduling interface with conflict-free slot detection logic and instant automated WhatsApp confirmation messaging payloads.
                     </li>
@@ -575,21 +561,21 @@ HONORS & VERIFIED CERTIFICATIONS
                 <div>
                   <div className="flex items-baseline justify-between">
                     <div>
-                      <span className="cv-text-950 text-[11px] font-bold">Nerdy AI Studio</span>
-                      <span className="cv-text-500 mx-1.5">|</span>
-                      <span className="text-[10px] font-mono cv-text-600 font-medium">React.js, TypeScript, Supabase, Gemini API, Stripe</span>
+                      <span className="cv-ink-950 text-[11px] font-bold">Nerdy AI Studio</span>
+                      <span className="cv-ink-500 mx-1.5">|</span>
+                      <span className="text-[9.5px] font-mono cv-ink-600 font-medium">React.js, TypeScript, Supabase, Gemini API, Stripe</span>
                     </div>
-                    <a 
-                      href="https://nerdyn.saikumarthota.live/" 
-                      target="_blank" 
-                      rel="noreferrer" 
-                      className="cv-text-blue text-[9.5px] font-bold hover:underline inline-flex items-center gap-0.5"
+                    <a
+                      href="https://nerdyn.saikumarthota.live/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="cv-ink-950 font-mono text-[9.5px] font-semibold hover:underline inline-flex items-center gap-0.5"
                     >
-                      <span>Live App</span>
+                      <span>Live</span>
                       <ExternalLink className="w-2.5 h-2.5" />
                     </a>
                   </div>
-                  <ul className="list-disc ml-4 mt-0.5 space-y-0.5 text-[10px] cv-text-800 leading-[1.4]">
+                  <ul className="list-disc ml-4 mt-0.5 space-y-0.5 text-[10px] cv-ink-800 leading-[1.4]">
                     <li>
                       Built an interactive developer workbench offering prompt-tuned AI workflows for code explanation, syntax debugging, and automated technical documentation drafting.
                     </li>
@@ -601,65 +587,61 @@ HONORS & VERIFIED CERTIFICATIONS
               </div>
             </section>
 
-            {/* ============================================================ */}
-            {/* SECTION 5: EDUCATION                                         */}
-            {/* ============================================================ */}
+            {/* SECTION 5: EDUCATION */}
             <section className="pt-1.5">
-              <div className="flex items-center gap-2 border-b-2 border-slate-900 pb-0.5 mb-1.5">
-                <h2 className="cv-text-950 text-[11px] font-black tracking-wider uppercase">
-                  Education
+              <div className="flex items-center gap-2 border-b border-neutral-900 pb-0.5 mb-1.5">
+                <h2 className="cv-ink-950 font-mono text-[10.5px] font-bold tracking-[0.14em] uppercase">
+                  05 / Education
                 </h2>
               </div>
               <div className="flex items-baseline justify-between text-[10.5px]">
                 <div>
-                  <span className="cv-text-950 font-bold">Bachelor of Technology (B.Tech) in Computer Science &amp; Engineering</span>
-                  <div className="text-[10px] cv-text-800 mt-0.5">
-                    <span className="font-semibold cv-text-950">SR University</span>
-                    <span className="cv-text-500 mx-1.5">|</span>
-                    <span>CGPA: <strong className="cv-text-950 font-black">7.2 / 10</strong></span>
-                    <span className="cv-text-500 mx-1.5">|</span>
-                    <span className="cv-text-700">Coursework: Data Structures, Algorithms, DBMS, Operating Systems, OOP</span>
+                  <span className="cv-ink-950 font-bold">Bachelor of Technology (B.Tech) in Computer Science &amp; Engineering</span>
+                  <div className="text-[10px] cv-ink-800 mt-0.5">
+                    <span className="font-semibold cv-ink-950">SR University</span>
+                    <span className="cv-ink-500 mx-1.5">|</span>
+                    <span>CGPA: <strong className="cv-ink-950 font-black">7.2 / 10</strong></span>
+                    <span className="cv-ink-500 mx-1.5">|</span>
+                    <span className="cv-ink-700">Coursework: Data Structures, Algorithms, DBMS, Operating Systems, OOP</span>
                   </div>
                 </div>
-                <div className="cv-text-600 text-[10px] font-semibold text-right whitespace-nowrap ml-2">
-                  <span>2022 – 2026 (Graduation: June 2026)</span>
-                  <div className="cv-text-500 text-[9.5px]">Telangana, India</div>
+                <div className="cv-ink-600 text-[9.5px] font-mono font-medium text-right whitespace-nowrap ml-2">
+                  <span>2022 – 2026</span>
+                  <div className="cv-ink-500">Telangana, India</div>
                 </div>
               </div>
             </section>
 
-            {/* ============================================================ */}
-            {/* SECTION 6: HONORS & VERIFIED CERTIFICATIONS                  */}
-            {/* ============================================================ */}
+            {/* SECTION 6: HONORS & VERIFIED CERTIFICATIONS */}
             <section className="pt-1.5 pb-2">
-              <div className="flex items-center gap-2 border-b-2 border-slate-900 pb-0.5 mb-1.5">
-                <h2 className="cv-text-950 text-[11px] font-black tracking-wider uppercase">
-                  Honors &amp; Verified Certifications
+              <div className="flex items-center gap-2 border-b border-neutral-900 pb-0.5 mb-1.5">
+                <h2 className="cv-ink-950 font-mono text-[10.5px] font-bold tracking-[0.14em] uppercase">
+                  06 / Honors &amp; Verified Certifications
                 </h2>
               </div>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[10px] cv-text-800">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[10px] cv-ink-800">
                 <div className="flex items-start gap-1.5">
-                  <Award className="w-3 h-3 text-blue-600 shrink-0 mt-0.5" />
+                  <Award className="w-3 h-3 cv-ink-900 shrink-0 mt-0.5" />
                   <span>
-                    <strong className="cv-text-950 font-bold">National Finalist — Tata Technologies InnoVent (2026):</strong> Selected nationwide for engineering innovation and technical feasibility.
+                    <strong className="cv-ink-950 font-bold">National Finalist — Tata Technologies InnoVent (2026):</strong> Selected nationwide for engineering innovation and technical feasibility.
                   </span>
                 </div>
                 <div className="flex items-start gap-1.5">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3 h-3 cv-ink-700 shrink-0 mt-0.5" />
                   <span>
-                    <strong className="cv-text-950 font-bold">AWS Academy Graduate — Cloud Architecting:</strong> Amazon Web Services certified curriculum in cloud architecture &amp; VPC design.
+                    <strong className="cv-ink-950 font-bold">AWS Academy Graduate — Cloud Architecting:</strong> Amazon Web Services certified curriculum in cloud architecture &amp; VPC design.
                   </span>
                 </div>
                 <div className="flex items-start gap-1.5">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3 h-3 cv-ink-700 shrink-0 mt-0.5" />
                   <span>
-                    <strong className="cv-text-950 font-bold">Oracle Cloud Infrastructure (OCI) Administration:</strong> Certified in OCI compute, storage, networking, and cloud security.
+                    <strong className="cv-ink-950 font-bold">Oracle Cloud Infrastructure (OCI) Administration:</strong> Certified in OCI compute, storage, networking, and cloud security.
                   </span>
                 </div>
                 <div className="flex items-start gap-1.5">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3 h-3 cv-ink-700 shrink-0 mt-0.5" />
                   <span>
-                    <strong className="cv-text-950 font-bold">AWS Cloud Foundations &amp; ServiceNow Developer:</strong> Completed certified programs in cloud services and enterprise workflow automation.
+                    <strong className="cv-ink-950 font-bold">AWS Cloud Foundations &amp; ServiceNow Developer:</strong> Completed certified programs in cloud services and enterprise workflow automation.
                   </span>
                 </div>
               </div>

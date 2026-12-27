@@ -20,7 +20,7 @@ export const featuredProjects: readonly DetailedProject[] = [
       "React.js",
       "PostgreSQL",
     ],
-    image: "/projects/ai-resume-screening.png",
+    image: "",
     year: "2026",
     features: [
       "Resume text parsing and structured profile extraction",
@@ -65,7 +65,7 @@ export const featuredProjects: readonly DetailedProject[] = [
       "TypeScript",
       "Tailwind CSS",
     ],
-    image: "/projects/whatsapp-appointment.svg",
+    image: "",
     year: "2025",
     features: [
       "Online appointment booking calendar",
@@ -111,7 +111,7 @@ export const featuredProjects: readonly DetailedProject[] = [
       "Gemini API",
       "Stripe",
     ],
-    image: "/projects/nerdy-ai-studio.png",
+    image: "",
     year: "2025",
     features: [
       "Specialized AI assistance tools for code explanation and writing",
@@ -156,7 +156,7 @@ export const featuredProjects: readonly DetailedProject[] = [
       "PostgreSQL",
       "AWS",
     ],
-    image: "/projects/iot-parking.svg",
+    image: "",
     year: "2025",
     features: [
       "Real-time parking space occupancy telemetry with ESP32",
