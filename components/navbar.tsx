@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
@@ -12,11 +12,22 @@ interface NavItem {
   href?: string;
 }
 
+const TRACKED_SECTIONS: ReadonlyArray<{ elId: string; navId: string }> = [
+  { elId: "projects", navId: "work" },
+  { elId: "skills", navId: "skills" },
+  { elId: "experience", navId: "experience" },
+  { elId: "education", navId: "experience" },
+  { elId: "innovent", navId: "innovent" },
+  { elId: "certifications", navId: "innovent" },
+  { elId: "contact", navId: "contact" },
+];
+
 export function Navbar(): React.ReactElement | null {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [activeSection, setActiveSection] = useState<string>("");
   const [mounted, setMounted] = useState<boolean>(false);
+  const scrollLockUntilRef = useRef<number>(0);
 
   // Desktop items — Marketing removed completely
   const desktopNavItems: NavItem[] = [
@@ -36,6 +47,34 @@ export function Navbar(): React.ReactElement | null {
     { id: "contact", label: "Contact", sectionId: "contact" },
   ];
 
+  const computeActiveSection = useCallback(() => {
+    if (window.scrollY < 100) {
+      return "";
+    }
+
+    const isAtBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 80;
+
+    if (isAtBottom) {
+      return "contact";
+    }
+
+    const anchorY = Math.min(window.innerHeight * 0.35, 320);
+    let current = "";
+
+    for (const { elId, navId } of TRACKED_SECTIONS) {
+      const el = document.getElementById(elId);
+      if (!el) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= anchorY) {
+        current = navId;
+      }
+    }
+
+    return current;
+  }, []);
+
   useEffect(() => {
     setMounted(true);
 
@@ -51,52 +90,56 @@ export function Navbar(): React.ReactElement | null {
     }
 
     const handleScroll = () => {
-      const isAtBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100;
-
-      if (isAtBottom) {
-        setActiveSection("contact");
+      if (Date.now() < scrollLockUntilRef.current) {
         return;
       }
+      setActiveSection(computeActiveSection());
+    };
 
-      const sectionIds = ["work", "skills", "experience", "innovent", "contact"];
-      let currentSection = "";
+    const clearLockOnUserInput = () => {
+      scrollLockUntilRef.current = 0;
+    };
 
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop - 160;
-          const height = el.offsetHeight;
-          if (window.scrollY >= top && window.scrollY < top + height) {
-            currentSection = id;
-            break;
-          }
-        }
-      }
-
-      if (window.scrollY < 220) {
-        currentSection = "";
-      }
-
-      setActiveSection(currentSection);
+    const handleScrollEnd = () => {
+      scrollLockUntilRef.current = 0;
+      setActiveSection(computeActiveSection());
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    window.addEventListener("wheel", clearLockOnUserInput, { passive: true });
+    window.addEventListener("touchstart", clearLockOnUserInput, { passive: true });
+    window.addEventListener("scrollend", handleScrollEnd, { passive: true });
 
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [isHome, pathname]);
+    // Sync initial state cleanly (including hash links like /#work)
+    setActiveSection(computeActiveSection());
 
-  const scrollToSection = (id: string) => {
-    setActiveSection(id);
-    const element = document.getElementById(id);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("wheel", clearLockOnUserInput);
+      window.removeEventListener("touchstart", clearLockOnUserInput);
+      window.removeEventListener("scrollend", handleScrollEnd);
+    };
+  }, [isHome, pathname, computeActiveSection]);
+
+  const scrollToSection = (navId: string) => {
+    const targetId = navId === "work" ? "projects" : navId;
+    const element = document.getElementById(targetId);
+
+    setActiveSection(navId);
+    scrollLockUntilRef.current = Date.now() + 900;
+
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      const top = Math.max(
+        0,
+        element.getBoundingClientRect().top + window.scrollY - 16
+      );
+      window.scrollTo({ top, behavior: "smooth" });
     }
   };
 
   const scrollToTop = () => {
     setActiveSection("");
+    scrollLockUntilRef.current = Date.now() + 900;
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -131,17 +174,20 @@ export function Navbar(): React.ReactElement | null {
               const pill = isItemActive && (
                 <motion.div
                   layoutId="activeSectionPillMobile"
-                  className="absolute inset-0 bg-[#F4F4F2] rounded-full -z-10"
+                  className="absolute inset-0 bg-[#F4F4F2] rounded-full z-0"
                   transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 />
               );
 
               if (!isHome) {
-                const href = item.id === "home" ? "/" : `/#${item.sectionId}`;
+                const href =
+                  item.id === "home"
+                    ? "/"
+                    : `/#${item.sectionId === "work" ? "projects" : item.sectionId}`;
                 return (
                   <Link key={item.id} href={href} className={className}>
                     {pill}
-                    <span className="truncate">{item.label}</span>
+                    <span className="relative z-10 truncate">{item.label}</span>
                   </Link>
                 );
               }
@@ -158,7 +204,7 @@ export function Navbar(): React.ReactElement | null {
                   aria-label={`Navigate to ${item.label}`}
                 >
                   {pill}
-                  <span className="truncate">{item.label}</span>
+                  <span className="relative z-10 truncate">{item.label}</span>
                 </button>
               );
             })}
@@ -189,11 +235,11 @@ export function Navbar(): React.ReactElement | null {
               {activeSection === "" && (
                 <motion.div
                   layoutId="activeSectionPillDesktop"
-                  className="absolute inset-0 bg-[#F4F4F2] rounded-full -z-10"
+                  className="absolute inset-0 bg-[#F4F4F2] rounded-full z-0"
                   transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 />
               )}
-              <span>SAI</span>
+              <span className="relative z-10">SAI</span>
             </button>
           )}
 
@@ -214,7 +260,7 @@ export function Navbar(): React.ReactElement | null {
               const pill = isActive && (
                 <motion.div
                   layoutId="activeSectionPillDesktop"
-                  className="absolute inset-0 bg-[#F4F4F2] rounded-full -z-10"
+                  className="absolute inset-0 bg-[#F4F4F2] rounded-full z-0"
                   transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 />
               );
@@ -227,16 +273,17 @@ export function Navbar(): React.ReactElement | null {
                     className={className}
                   >
                     {pill}
-                    <span>{item.label}</span>
+                    <span className="relative z-10">{item.label}</span>
                   </Link>
                 );
               }
 
               if (!isHome) {
+                const targetHash = item.id === "work" ? "projects" : item.id;
                 return (
                   <Link
                     key={item.id}
-                    href={`/#${item.id}`}
+                    href={`/#${targetHash}`}
                     className="relative px-3.5 py-1.5 text-[11px] font-mono tracking-[0.08em] uppercase rounded-full text-[#8F8F8A] hover:text-[#F4F4F2] transition-colors whitespace-nowrap"
                   >
                     <span>{item.label}</span>
@@ -251,7 +298,7 @@ export function Navbar(): React.ReactElement | null {
                   className={className}
                 >
                   {pill}
-                  <span>{item.label}</span>
+                  <span className="relative z-10">{item.label}</span>
                 </button>
               );
             })}

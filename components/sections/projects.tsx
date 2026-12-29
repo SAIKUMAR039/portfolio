@@ -21,7 +21,7 @@ export const ProjectsSection: React.FC = () => {
       className="py-24 sm:py-32 px-6 lg:px-10 max-w-7xl mx-auto relative"
     >
       {/* Anchor for #work links */}
-      <div id="work" className="absolute -top-24" />
+      <div id="work" className="absolute top-0" />
 
       <div className="space-y-14 sm:space-y-16">
         <SectionHeader
